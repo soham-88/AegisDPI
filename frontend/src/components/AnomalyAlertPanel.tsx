@@ -122,7 +122,7 @@ export const AnomalyAlertPanel: React.FC = () => {
             </div>
             <p className="text-xs text-[#8b9ac6] mt-0.5 font-mono">
               {mlStatus.online
-                ? `Tracking ${mlStatus.flow_table_size ?? 0} active flows across ${mlStatus.tracked_source_ips ?? 0} source IP window(s). Polled every 10s.`
+                ? `Tracking ${mlStatus.flow_table_size ?? 0} active flows across ${mlStatus.tracked_source_ips ?? 0} source IP window(s). Evaluated every ${mlStatus.eval_interval_seconds ?? 1}s.`
                 : "ML inference service is unreachable at http://127.0.0.1:8000. Reconnect service to resume scoring."}
             </p>
           </div>

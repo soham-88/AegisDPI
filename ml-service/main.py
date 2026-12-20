@@ -95,6 +95,7 @@ ML_ALERT_COOLDOWN_S = float(os.getenv("ML_ALERT_COOLDOWN_S", "600"))
 ML_MITIGATION_COOLDOWN_S = float(os.getenv("ML_MITIGATION_COOLDOWN_S", "10"))
 FLOW_TABLE_TTL_S = float(os.getenv("FLOW_TABLE_TTL_S", "120"))
 MAX_FLOW_ENTRIES = int(os.getenv("MAX_FLOW_ENTRIES", "50000"))
+EVAL_INTERVAL_SECONDS = 1.0
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 
@@ -192,11 +193,11 @@ async def anomaly_evaluator_loop(redis_client: aioredis.Redis):
       6. Applies 10-second debounce per source_ip
     """
     global current_blocked_ips
-    logger.info("Anomaly evaluation loop started (1-second evaluation interval)...")
+    logger.info("Anomaly evaluation loop started (%g-second evaluation interval)...", EVAL_INTERVAL_SECONDS)
 
     while True:
         try:
-            await asyncio.sleep(1.0)
+            await asyncio.sleep(EVAL_INTERVAL_SECONDS)
             now = time.time()
             cutoff = now - 5.0
 
@@ -490,6 +491,7 @@ class ModelStatusResponse(BaseModel):
     auto_mitigate: bool
     alert_cooldown_s: float
     mitigation_cooldown_s: Optional[float] = None
+    eval_interval_seconds: float = EVAL_INTERVAL_SECONDS
     num_local_ips: int
     flow_table_size: int
     tracked_source_ips: int
@@ -561,6 +563,7 @@ def get_model_status():
         auto_mitigate=ML_AUTO_MITIGATE,
         alert_cooldown_s=ML_ALERT_COOLDOWN_S,
         mitigation_cooldown_s=ML_MITIGATION_COOLDOWN_S,
+        eval_interval_seconds=EVAL_INTERVAL_SECONDS,
         num_local_ips=len(ML_IGNORE_IPS),
         flow_table_size=len(flow_table),
         tracked_source_ips=len(ip_event_windows),

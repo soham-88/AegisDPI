@@ -22,3 +22,11 @@ Trial  Detected  Confidence  Attack->Block(s) Post-block loss Telegram
 Duration: 300 s   New ANOMALOUS verdicts (false positives): 0
 Packets captured meanwhile (pcap_recv): 231
 
+=== Flood detection trials (3000-packet ping flood from 10.10.0.2) ===
+Trial  Detected  Confidence  Attack->Block(s) Post-block loss Telegram
+1      YES       100.0%      0.96             100%            sent
+2      YES       100.0%      0.53             100%            suppressed_cooldown
+3      YES       100.0%      0.65             100%            suppressed_cooldown
+4      YES       100.0%      0.58             100%            suppressed_cooldown
+5      YES       100.0%      0.65             100%            suppressed_cooldown
+
